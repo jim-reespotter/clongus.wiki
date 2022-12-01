@@ -3,8 +3,8 @@
 There are a number of key concepts (with some subconcepts) that you need to understand to configure and run Clongus successfully:
 
 ## Sources and targets
-Clongus will update a target system based on a recipe and the state of a source system. The state of the source system will never be changed.
-If you do want to push changes both ways, run separate tasks to do this. Each task should be kept simple, do one thing. you can build complex behaviours using several simple operations.
+Clongus will update a target system based on a recipe and the state of a source system. The source system is read only and will never be changed.
+If you do want to push changes both ways, run separate tasks to do this. Each task should be kept simple, do one thing. You can build complex behaviours using several simple operations.
 
 ## Entity
 An entity is a ‘thing’ - it can be a user record, a group, a service, event - anything you can represent in a collection of key-value pairs. The keys will always be string, the values can be anything - Strings are popular, also numbers and dates in various formats. Values can also be collections (such as ordered or unordered sets) of these data types.
