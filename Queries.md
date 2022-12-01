@@ -2,6 +2,11 @@
 
 Queries generate collections of entities from the above connections. They provide definitions for parsing incoming data and/or generating changes to be applied to the target connection. The following queries are currently available:
 
+### Properties common to all queries:
+- name:
+- description:
+- !<type> (required)
+
 ## Connection related queries:
 
 ### CsvQuery 
@@ -26,17 +31,15 @@ Example:
       type: caseSensitiveString
     - name: startDate
       type: date
-##      format: YYYY-mm-dd
     - name: endDate
       type: date
-##      format: YYYY-mm-dd
     - name: department
-##      format: CaseInsensitiveString
     - name: role
 ```
 
 ### FileReadQuery
 Parses a file into Entities based on regex patterns
+
 Example:
 ```
       !FileReadQuery
@@ -50,6 +53,7 @@ Example:
 
 ### FileWriteQuery 
 Generates a file from entities based on regex recipes
+
 Example:
 ```
     write:
@@ -65,6 +69,8 @@ Example:
 
 ### LdapObjectQuery
 Returns entities for LDAP objects found
+
+Example:
 ```
 - query: &ADEmployees
     !LdapObjectQuery
@@ -79,6 +85,7 @@ Returns entities for LDAP objects found
 
 ### LdapAttributequery
 Returns an entity for each value of a specifi property of an Ldap object
+
 Example:
 ```
 - query: &GroupMembers
@@ -90,6 +97,7 @@ Example:
 ```
 ### SQLQuery
 Returns entities from rows from a specified SQL table
+
 Example:```
 - query: &SQLCalendars
     !SQLQuery
@@ -103,6 +111,8 @@ Example:```
 
 ### JsonQuery
 Returns entities representing json objects
+
+Example:
 ```
 - query: &GoogleGroups
     !JsonQuery
@@ -123,13 +133,8 @@ Example:
     !MatchQuery
     source: 
       query: *HREmployees
-      send: 
-      - department
     target: 
       query: *ADEmployees
-      ## don't need to filter here but you can...
-      ##send:
-      ##- department -- doesn't work in our case because feilds don't match exactly
     matchers:
     - !RegexMatcher
       name: match employeeid
@@ -139,9 +144,6 @@ Example:
       targetSignature:  
         attributes: 
         - employeeID
-#    release:
-#      name: target.name
-#      dn: target.distinguishedName
 ```
 ## ReadQriteQuery
 Reads entities in from one query, writes changes to another query
