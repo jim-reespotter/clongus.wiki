@@ -18,10 +18,9 @@ Example:
     !CsvQuery
     name: HR_Employees
     description: CSV file of employees
-    connection: *HRFiles
+    connection: *HRFiles                        ## this is a reference to connection &HRFiles defined earlier...
     filename: employees.csv
     headers: no
-#    file: (fileName)
     fields:
     - name: employeeID
       type: caseInsensitiveString
@@ -37,6 +36,13 @@ Example:
     - name: role
 ```
 
+Parameters:
+- connection: the FileConnection defining where this file is (required)
+- filename: the name of the CSV file (relative tot he path defined in the connection)
+- headers: (default: false) - whether to skip the first row because it contains column headers
+- quote: (default ")
+- delimiter: (default: ",")
+
 ### FileReadQuery
 Parses a file into Entities based on regex patterns
 
@@ -50,6 +56,12 @@ Example:
       fields:
       - name: name
 ```
+
+Parameters:
+- connection: the FileConnection defining the directory path (required)
+- filename: the file to read (required)
+- pattern: the Regex pattern defining capture groups that will be used to extract values (required)
+- fields: a list of names for the keys to assign the value values to, in order (required)
 
 ### FileWriteQuery 
 Generates a file from entities based on regex recipes
@@ -67,6 +79,13 @@ Example:
       createPattern: the new group is $1
 ```
 
+Parameters:
+- connection: the FileConnection defining the directory path (required)
+- filename: the file to read (required)
+- append: (default: false, overwrite any existing file) - whether to append or overwrite any existing file
+- fields: list of names of attribute names in order to be used in createPattern (required)
+- createPattern: regex substitution pattern - $1 will be replaced by the value of the first named attributes (required)
+
 ### LdapObjectQuery
 Returns entities for LDAP objects found
 
@@ -83,7 +102,13 @@ Example:
     scope: SUBTREE
 ```
 
-### LdapAttributequery
+Parameters:
+- connection: an LdapConnection (required)
+- subOU: the OU relative to the rootDN (in the connection) to search from (optional?)
+- filter: (default (objectclass=*)) an ldap filter to apply
+- scope: one of SUBTREE (default?), ONE, BASE 
+
+### LdapAttributeQuery
 Returns an entity for each value of a specifi property of an Ldap object
 
 Example:
@@ -95,6 +120,14 @@ Example:
     ou: OU=departments,OU=groups,OU=testingStuff
     attribute: member
 ```
+
+Parameters:
+- connection: an LdapConnection (required)
+- subOU: the OU relative to the rootDN (in the connection) to search from (optional?)
+- filter: (default (objectclass=*)) an ldap filter to apply
+- scope: one of SUBTREE (default?), ONE, BASE 
+- attribute: the attribute for which to create each entity (1 per value) (required)
+
 ### SQLQuery
 Returns entities from rows from a specified SQL table
 
@@ -145,6 +178,7 @@ Example:
         attributes: 
         - employeeID
 ```
+
 ## ReadQriteQuery
 Reads entities in from one query, writes changes to another query
 
