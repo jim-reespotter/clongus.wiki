@@ -5,7 +5,7 @@ Queries generate collections of entities from the above connections. They provid
 ### Properties common to all queries:
 - name:
 - description:
-- !<type> (required)
+- !Type (required)
 
 ## Connection related queries:
 
