@@ -7,28 +7,165 @@ Queries generate collections of entities from the above connections. They provid
 ### CsvQuery 
 Read only access to CSV files
 
+Example:
+```
+- query: &HREmployees
+    !CsvQuery
+    name: HR_Employees
+    description: CSV file of employees
+    connection: *HRFiles
+    filename: employees.csv
+    headers: no
+#    file: (fileName)
+    fields:
+    - name: employeeID
+      type: caseInsensitiveString
+    - name: firstname
+      type: caseSensitiveString
+    - name: surname
+      type: caseSensitiveString
+    - name: startDate
+      type: date
+##      format: YYYY-mm-dd
+    - name: endDate
+      type: date
+##      format: YYYY-mm-dd
+    - name: department
+##      format: CaseInsensitiveString
+    - name: role
+```
+
 ### FileReadQuery
 Parses a file into Entities based on regex patterns
+Example:
+```
+      !FileReadQuery
+      name: FileRead
+      connection: *HRFiles
+      filename: newDepartments.csv
+      pattern: (.*)
+      fields:
+      - name: name
+```
 
 ### FileWriteQuery 
 Generates a file from entities based on regex recipes
+Example:
+```
+    write:
+      !FileWriteQuery
+      name: FileWrite
+      connection: *HRFiles
+      filename: depts.ps
+      append: false
+      fields:
+      - name: name
+      createPattern: the new group is $1
+```
 
 ### LdapObjectQuery
 Returns entities for LDAP objects found
+```
+- query: &ADEmployees
+    !LdapObjectQuery
+    ## LDAP lookup
+    name: AD_users_employees
+    description: Read-write access to manage users in employee OU
+    connection: *LDAP_RP
+    subOU: OU=test employees,OU=testingStuff
+    filter: (objectClass=user)
+    scope: SUBTREE
+```
 
 ### LdapAttributequery
 Returns an entity for each value of a specifi property of an Ldap object
-
+Example:
+```
+- query: &GroupMembers
+    !LdapAttributeQuery
+    name: group members
+    connection: *LDAP_RP
+    ou: OU=departments,OU=groups,OU=testingStuff
+    attribute: member
+```
 ### SQLQuery
 Returns entities from rows from a specified SQL table
+Example:```
+- query: &SQLCalendars
+    !SQLQuery
+    name: SQL Calendars
+    description: table of calendars
+    connection: *MariaDB
+    table: calendars
+    primaryKeyFields:
+    - id
+```
 
 ### JsonQuery
 Returns entities representing json objects
+```
+- query: &GoogleGroups
+    !JsonQuery
+    name: Google groups
+    connection: *GoogleWorkspace
+    subContext: admin/directory/v1/groups
+    subElement: groups
+```
 
 ## Non connection based queries:
 
 ## MatchQuery
 Returns entities for each match found between 2 subqueries (see matches in tasks)
 
+Example:
+```
+- query: &UsersByGroup
+    !MatchQuery
+    source: 
+      query: *HREmployees
+      send: 
+      - department
+    target: 
+      query: *ADEmployees
+      ## don't need to filter here but you can...
+      ##send:
+      ##- department -- doesn't work in our case because feilds don't match exactly
+    matchers:
+    - !RegexMatcher
+      name: match employeeid
+      sourceSignature:
+        attributes: 
+        - employeeID
+      targetSignature:  
+        attributes: 
+        - employeeID
+#    release:
+#      name: target.name
+#      dn: target.distinguishedName
+```
 ## ReadQriteQuery
 Reads entities in from one query, writes changes to another query
+
+Example:
+```
+- query: &PowershellDepartments
+    !ReadWriteQuery
+    name: readWriteQuery
+    read:
+      !FileReadQuery
+      name: FileRead
+      connection: *HRFiles
+      filename: newDepartments.csv
+      pattern: (.*)
+      fields:
+      - name: name
+    write:
+      !FileWriteQuery
+      name: FileWrite
+      connection: *HRFiles
+      filename: depts.ps
+      append: false
+      fields:
+      - name: name
+      createPattern: the new group is $1
+```
