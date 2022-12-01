@@ -13,10 +13,10 @@ A simple example of an Entity would be a user - they have eg firstName:= John, l
 
 ## Connection
 A connection represents an external data source. Currently, the following connectors exist:
-- FileConnection (a file on a local filesystem)
-- LdapConnection (generic to a Ldap service)
-- SQLConnection (uses JDBC)
-- RestConnection (a REST webservice)
+- [FileConnection](https://github.com/jim-reespotter/clongus/wiki/Connections#fileconnection) (a file on a local filesystem)
+- [LdapConnection](https://github.com/jim-reespotter/clongus/wiki/Connections#ldapconnection) (generic to a Ldap service)
+- [SQLConnection](https://github.com/jim-reespotter/clongus/wiki/Connections#sqlconnection) (uses JDBC)
+- [RestConnection](https://github.com/jim-reespotter/clongus/wiki/Connections#restconnection) (a REST webservice)
 
 ## Query
 Queries generate collections of entities from the above connections. They provide definitions for parsing incoming data and/or generating changes to be applied to the target connection. The following queries are currently available:
