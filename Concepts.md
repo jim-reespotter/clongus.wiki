@@ -21,16 +21,16 @@ A connection represents an external data source. Currently, the following connec
 ## Query
 Queries generate collections of entities from the above connections. They provide definitions for parsing incoming data and/or generating changes to be applied to the target connection. The following queries are currently available:
 #### Connection related queries:
-- CsvQuery (reads CSV files)
-- FileReadQuery (parses a file into Entities based on regex patterns)
-- FileWriteQuery (generates a file from entities based on regex recipes)
-- LdapObjectQuery (returns entities for LDAP object found)
-- LdapAttributequery (returns an entity for each value of the a property of an Ldap object)
-- SQLQuery (returns entities from rows from a SQL table)
-- JsonQuery (returns entities representing json objects)
+- [CsvQuery](https://github.com/jim-reespotter/clongus/wiki/Queries#csvquery) (reads CSV files)
+- [FileReadQuery](https://github.com/jim-reespotter/clongus/wiki/Queries#filereadquery) (parses a file into Entities based on regex patterns)
+- [FileWriteQuery](https://github.com/jim-reespotter/clongus/wiki/Queries#ldapobjectquery) (generates a file from entities based on regex recipes)
+- [LdapObjectQuery](https://github.com/jim-reespotter/clongus/wiki/Queries#ldapobjectquery) (returns entities for LDAP object found)
+- [LdapAttributequery](https://github.com/jim-reespotter/clongus/wiki/Queries#ldapattributequery) (returns an entity for each value of the a property of an Ldap object)
+- [SQLQuery](https://github.com/jim-reespotter/clongus/wiki/Queries#sqlquery) (returns entities from rows from a SQL table)
+- [JsonQuery](https://github.com/jim-reespotter/clongus/wiki/Queries#jsonquery) (returns entities representing json objects)
 #### Non connection based queries:
-- MatchQuery (returns entities for each match found between 2 subqueries - see matches in tasks)
-- ReadQriteQuery (reads entities in from one query, writes changes to another query)
+- [MatchQuery](https://github.com/jim-reespotter/clongus/wiki/Queries#matchquery) (returns entities for each match found between 2 subqueries - see matches in tasks)
+- [ReadQriteQuery](https://github.com/jim-reespotter/clongus/wiki/Queries#readqritequery) (reads entities in from one query, writes changes to another query)
 
 ## Task
 The task defines the process of reading in entities, generating and committing changes according to a recipe. Each change will only contain any new attribute values in the target that are not set to the stated value.
