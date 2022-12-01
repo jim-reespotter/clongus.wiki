@@ -19,8 +19,9 @@ Clongus is a tool for synchronising data sources. It differs from other tools in
 ## Documentation
 
 - [Concepts](Concepts)
+- [Recipe structure - YAML](yaml)
 - recipe fragments:
   - [Connections](Connections)
   - [Queries](Queries)
   - [Matchers](Matchers)
-  - [Value generators](Value Generators)
+  - [Value generators](ValueGenerators)
