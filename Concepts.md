@@ -7,7 +7,7 @@ Clongus will update a target system based on a recipe and the state of a source 
 If you do want to push changes both ways, run separate tasks to do this. Each task should be kept simple, do one thing. You can build complex behaviours using several simple operations.
 
 ## Entity
-An entity is a ‘thing’ - it can be a user record, a group, a service, event - anything you can represent in a collection of key-value pairs. The keys will always be string, the values can be anything - Strings are popular, also numbers and dates in various formats. Values can also be collections (such as ordered or unordered sets) of these data types.
+An entity is a ‘thing’ - it can represent a user account record or some kind, a group, a service, an event - anything you can represent in a collection of key-value pairs. The keys will always be string, the values can be anything - Strings are popular, also numbers and dates in various formats. Values can also be collections (such as ordered or unordered sets) of these data types.
 Entities are created by queries to model data records pulled from datasources, they provide a standard model for processing within the tasks.
 A simple example of an Entity would be a user - they have eg firstName:= John, lastName:= Smith, DoB:= 1994-04-20.
 
@@ -20,35 +20,34 @@ A connection represents an external data source. Currently, the following connec
 
 ## Query
 Queries generate collections of entities from the above connections. They provide definitions for parsing incoming data and/or generating changes to be applied to the target connection. The following queries are currently available:
-Connection related queries:
+#### Connection related queries:
 - CsvQuery (reads CSV files)
-FileReadQuery (parses a file into Entities based on regex patterns)
-FileWriteQuery (generates a file from entities based on regex recipes)
-LdapObjectQuery (returns entities for LDAP object found)
-LdapAttributequery (returns an entity for each value of the a property of an Ldap object)
-SQLQuery (returns entities from rows from a SQL table)
-JsonQuery (returns entities representing json objects returned)
-Non connection based queries:
-MatchQuery (returns entities for each match found between 2 subqueries (see matches in tasks)
-ReadQriteQuery (reads entities in from one query, writes changes to another query)
-Task
-The task defines the process of reading in entities, generating and committing changes according to a recipe. Each change will only contain any attributes in the target that are not set to the stated value.
- There are 2 broad types of task:
-SimpleTask
+- FileReadQuery (parses a file into Entities based on regex patterns)
+- FileWriteQuery (generates a file from entities based on regex recipes)
+- LdapObjectQuery (returns entities for LDAP object found)
+- LdapAttributequery (returns an entity for each value of the a property of an Ldap object)
+- SQLQuery (returns entities from rows from a SQL table)
+- JsonQuery (returns entities representing json objects)
+#### Non connection based queries:
+- MatchQuery (returns entities for each match found between 2 subqueries - see matches in tasks)
+- ReadQriteQuery (reads entities in from one query, writes changes to another query)
+
+## Task
+The task defines the process of reading in entities, generating and committing changes according to a recipe. Each change will only contain any new attribute values in the target that are not set to the stated value.
+
+There are 2 broad types of task:
+### SimpleTask
 A Simple task runs once for each invocation. Use cases for this include ensuring user accounts exist in a target directory service for each employee of a specific type in an HR system.
 
 It comprises the following steps:
-Read entities in from the source and target systems
-Match source and target entities to produce 3 sets of entities:
-entities to add (exist in source, not in target)
-entities to update (exist in source and target)
-entities to remove (only exist in target)
-Filter the above sets (you may only want to apply changes to some entities)
-Create changes:
-Create new entities
-Update existing entities
-Remove (this can include deleting or updating) entities that only exist in the target
-Define changes. There are various value generator recipes that will produce values (these values can optionally be generated from attribute values from the source entity).
-Apply changes. by default, Clongus will prompt before applying each change.
-ForEachTask
+- Read entities in from the source and target systems
+- Match source and target entities to produce 3 sets of entities:
+  - entities to add (exist in source, not in target)
+  - entities to update (exist in source and target)
+  - entities to remove (only exist in target)
+- Filter the above sets (you may only want to apply changes to some entities)
+- Define changes. There are various value generator recipes that will produce values (these values can optionally be generated from attribute values from the source entity).
+- Apply changes. by default, Clongus will prompt before applying each change.
+
+### ForEachTask
 A ForEachTask will run an initial query to generate a list of constraints, then run a SimpleTask for each constraint. A use case for this is relationship mapping - for example ensuring everyone in a department is a member of a group in Ldap.
