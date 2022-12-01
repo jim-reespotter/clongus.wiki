@@ -7,7 +7,7 @@ Clongus will update a target system based on a recipe and the state of a source 
 If you do want to push changes both ways, run separate tasks to do this. Each task should be kept simple, do one thing. You can build complex behaviours using several simple operations.
 
 ## Entity
-An entity is a ‘thing’ - it can represent a user account record or some kind, a group, a service, an event - anything you can represent in a collection of key-value pairs. The keys will always be string, the values can be anything - Strings are popular, also numbers and dates in various formats. Values can also be collections (such as ordered or unordered sets) of these data types.
+An entity is a ‘thing’ - it can represent a user account record of some kind, a group, a service, an event - anything you can represent in a collection of key-value pairs. The keys will always be string, the values can be anything - Strings are popular, also numbers and dates in various formats. Values can also be collections (such as ordered or unordered sets) of these data types.
 Entities are created by queries to model data records pulled from datasources, they provide a standard model for processing within the tasks.
 A simple example of an Entity would be a user - they have eg firstName:= John, lastName:= Smith, DoB:= 1994-04-20.
 
