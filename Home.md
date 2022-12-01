@@ -15,6 +15,12 @@ Clongus is a tool for synchronising data sources. It differs from other tools in
 - group and membership management
 - calendar, event and subscription management
 - privileges management
-- cloud service management and configuration
-- data systems interoperation
 
+## Documentation
+
+- [Concepts](Concepts)
+- recipe fragments:
+  - connections
+  - queries
+  - matchers
+  - value generators
