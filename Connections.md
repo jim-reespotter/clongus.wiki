@@ -41,7 +41,7 @@ Example:
 Parameters:
 - url: the url of the LDAP service (required)
 - cert: (currently ignored, cert not checked. Aargh)
-- credential: (required)
+- credential: (optional)
   - username: Ldap username, can be DN or realmed, depends on LDAP implementation (required)
   - password: required
 - baseDN: baseDN to which this connection will have access (required)
