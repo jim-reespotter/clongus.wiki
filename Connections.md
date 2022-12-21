@@ -95,3 +95,5 @@ Parameters:
   - secert: (required)
   - refreshToken: (required)
 - requestParameters: extra parameters that will be added to any request urls (optional)
+
+[How to get a refresh token for Google Workspace](GoogleWorkspaceRefreshToken)
