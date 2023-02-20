@@ -47,3 +47,9 @@ https://www.googleapis.com/auth/admin.directory.user
 https://www.googleapis.com/auth/admin.directory.orgunit
 https://www.googleapis.com/auth/calendar
 ```
+
+
+
+From: https://www.ibm.com/docs/en/app-connect/cloud?topic=gmail-connecting-google-application-by-providing-credentials-app-connect-use-basic-oauth#topicID1__consentscreen
+
+![image](https://user-images.githubusercontent.com/29272986/219978764-58d69c92-1fa5-4149-86e8-feec9aa1fae6.png)
