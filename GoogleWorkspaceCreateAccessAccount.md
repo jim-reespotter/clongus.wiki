@@ -17,8 +17,9 @@ An access account can perform actions as the registered user (vs an impersonatio
 ![image](https://user-images.githubusercontent.com/29272986/219971754-26302354-3765-474f-8709-3cf95c5311ef.png)
 
 - under credentials, create credentials - OAuth Client ID:
-  - application type = web application
-![image](https://user-images.githubusercontent.com/29272986/219971827-0afb5431-edba-496f-b0b7-a2e4e8ddbe41.png)
+  - application type = desktop app
+![image](https://user-images.githubusercontent.com/29272986/220186731-f1ecd2ec-bc54-47a3-a2f9-afb65c982197.png)
+
 
 This will give you a Client ID and a Client secret - save these in your RestConnection:
 ```
@@ -29,17 +30,42 @@ This will give you a Client ID and a Client secret - save these in your RestConn
     authUrl: https://accounts.google.com/o/oauth2/auth
     tokenUrl: https://accounts.google.com/o/oauth2/token
     requestParameters:
-      domain: sebet.org.uk
+      domain: <your google domain here>
     credential:
       !OAuth2
-      clientId: 317776775064-4685uk53e5d6hiv2r4c51l7o8ntsp225.apps.googleusercontent.com
-      secret: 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
+      clientId: 317776775064-3ork0lqkemhrnr21626end1bbdo7vv1q.apps.googleusercontent.com
+      secret: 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
       refreshToken: 
 ```
 
-You now need a refreshToken - use POSTMan:
+### To get the refresh token:
+Use this cmd script:
+```
+set CLIENT_ID=317776775064-3ork0lqkemhrnr21626end1bbdo7vv1q.apps.googleusercontent.com
+set CLIENT_SECRET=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
+set SCOPE=https://www.googleapis.com/auth/admin.directory.group+https://www.googleapis.com/auth/admin.directory.resource.calendar+https://www.googleapis.com/auth/admin.directory.user+https://www.googleapis.com/auth/apps.groups.settings
+set ENDPOINT=https://accounts.google.com/o/oauth2/v2/auth
+set REDIRECT_URI=urn:ietf:wg:oauth:2.0:oob
 
-Scopes:
+set URL="%ENDPOINT%?client_id=%CLIENT_ID%&response_type=code&scope=%SCOPE%&access_type=offline&redirect_uri=%REDIRECT_URI%"
+
+start chrome %URL%
+
+set /p AUTH_CODE="Enter Code displayed in browser: "
+
+curl ^
+--data client_id=%CLIENT_ID% ^
+--data client_secret=%CLIENT_SECRET% ^
+--data code=%AUTH_CODE% ^
+--data redirect_uri=%REDIRECT_URI% ^
+--data grant_type=authorization_code ^
+https://www.googleapis.com/oauth2/v4/token
+```
+
+Within the output of this is a refresh token (starts 1//), copy it to your config
+
+
+Sample scopes:
 ```
 https://www.googleapis.com/auth/admin.directory.group
 https://www.googleapis.com/auth/apps.groups.settings
