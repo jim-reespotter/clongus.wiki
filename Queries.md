@@ -131,7 +131,8 @@ Parameters:
 ### SQLQuery
 Returns entities from rows from a specified SQL table
 
-Example:```
+Example:
+```
 - query: &SQLCalendars
     !SQLQuery
     name: SQL Calendars
